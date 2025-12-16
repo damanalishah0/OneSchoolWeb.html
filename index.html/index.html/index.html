@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            background-image: url("images/hero_1.jpg");
+            background-position: 50% -7.66667px;
+            font-family: muli, sans-serif;
+            overflow-y: auto;
+            padding-top: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            background-color: white;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: bold;
+            font-family: 'Muli', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: rgb(13, 10, 10);
+            font-size: 20px;
+            transition: color 0.3s;
+            align-items: center;
+            font-family: 'Muli', sans-serif;
+        }
+
+        a:hover {
+            color: blue;
+        }
+
+        .contact-btn {
+            right: 20px;
+            top: 20px;
+            padding: 10px 18px;
+            font-size: 16px;
+            background-color: rgb(8, 9, 16);
+            color: white;
+            border-radius: 30px;
+            font-family: 'Muli', sans-serif;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .contact-btn:hover {
+            background-color: blue;
+            color: white;
+        }
+
+        .left {
+            margin-top: 0;
+        }
+
+
+        .bg-image {
+            background-image: url('bg-image/img_4.jpg');
+            height: 100vh;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding-bottom: 100px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .bg-image h1 {
+            padding-left: 0px;
+            margin-bottom: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            color: white;
+            font-weight: 600;
+            font-size: 56px;
+            text-align: left;
+            font-family: 'Muli', sans-serif;
+
+        }
+
+        p {
+            padding-left: 0px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-family: poppins, sans-serif;
+            font-weight: 300;
+            font-size: 20px;
+            max-width: 700px;
+        }
+
+        .admission {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: rgb(9, 11, 21);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Muli', sans-serif;
+            margin-left: 0px;
+            transition: 0.3s;
+        }
+
+        .admission:hover {
+            background-color: rgb(59, 59, 201);
+        }
+
+        .card {
+            position: static;
+            top: auto;
+            right: auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            width: 450px;
+            height: 380px;
+            font-family: 'Muli', sans-serif;
+        }
+
+        .card h2 {
+            margin-bottom: 30px;
+            font-size: 20px;
+            color: #0c0a0a;
+        }
+
+        .card form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card input {
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 16px;
+            border: 0.5px solid #ddd;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-family: 'Muli', sans-serif;
+        }
+
+        .card button {
+            padding: 10px;
+            font-size: 16px;
+            background-color: rgb(5, 7, 12);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background-color: rgb(90, 90, 212);
+        }
+
+
+        .second-page {
+            background-color: #fffdfd;
+            padding: 40px 0;
+        }
+
+        h1 {
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            font-family: 'Muli', sans-serif;
+            color: #1c1111;
+            font-size: 45px;
+            padding: 25px;
+        }
+
+        .main-container {
+            display: flex;
+            gap: 30px;
+            padding: 10px;
+            justify-content: center;
+        }
+
+        .course-card {
+            position: relative;
+            background-color: rgb(255, 255, 255);
+            padding: 0px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 2, 7, 0.5);
+            width: 280px;
+            height: 50;
+            font-family: 'Muli', sans-serif;
+            overflow: hidden;
+            will-change: transform;
+            transition: transform 0.3;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            display: block;
+            margin-top: 0;
+
+        }
+
+        .price {
+            position: absolute;
+            background-color: rgb(62, 87, 194);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 0 0 8px 0;
+            font-size: 12px;
+            font-family: 'Muli', sans-serif;
+            cursor: pointer;
+            top: 152px;
+            left: 0;
+            transform: translateY(0);
+        }
+
+        .course-card p {
+            font-size: 14px;
+            color: rgb(24, 15, 15);
+            margin: 12px 0 0;
+            padding: 0 20px;
+            margin-bottom: 0;
+            text-shadow: none;
+            max-width: none;
+        }
+
+        .course-card h3 {
+            font-size: 18px;
+            padding: 10px 16px;
+            font-weight: 100;
+            font-family: ralway, sans-serif;
+            color: rgb(11, 11, 20);
+            text-shadow: none;
+
+            min-height: 52px;
+            display: flex;
+
+        }
+
+        h3 {
+            margin-top: 15px;
+        }
+
+        h3:hover {
+            color: rgb(59, 32, 215);
+            cursor: pointer;
+        }
+
+        .course-card h5 {
+            font-size: 14px;
+            color: rgb(17, 10, 10);
+            padding: 0 20px;
+            margin-bottom: 18px;
+        }
+
+        .course-card:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 14px;
+            color: #181010;
+            margin-top: 30px;
+        }
+
+        .bottom .left,
+        .bottom .right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0px;
+        }
+
+        .bottom i {
+            font-size: 18px;
+            margin: 0;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .bottom .fa-graduation-cap {
+            color: rgb(62, 87, 194);
+        }
+
+        .bottom span {
+            font-family: 'Muli', sans-serif;
+            color: rgb(18, 12, 12);
+            font-size: 14px;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .bottom .fa-star {
+            color: gold;
+        }
+
+        .third-page {
+            background-color: white;
+            padding: 80px 0 100px;
+        }
+
+        .third-page>p {
+            padding-left: 0;
+            margin: 0 auto 40px;
+            max-width: 700px;
+            text-align: center;
+            font-family: Muli, sans-serif;
+            font-size: 18px;
+            color: #fffdfd;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+        }
+
+        .third-page h1 {
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            font-family: 'Muli', sans-serif;
+            color: #1c1111;
+            font-size: 45px;
+        }
+
+        .third-page p {
+            color: #1c1111;
+            text-shadow: none;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 0 20px;
+            color: rgb(18, 13, 13);
+        }
+
+        .image img {
+            width: 420px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        .content h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-family: muli, sans-serif;
+            color: rgb(9, 7, 7);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+
+        }
+
+        .content p {
+            padding-left: 0;
+            margin-bottom: 30px;
+            max-width: 480px;
+            line-height: 1.6;
+            font-size: 18px;
+            font-family: muli, sans-serif;
+            color: #130f0f;
+            text-align: left;
+            text-shadow: none;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f3eafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c4af2;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .item span:last-child {
+            font-size: 16px;
+            font-family: muli, sans-serif;
+            color: #0f0808;
+            cursor: pointer;
+        }
+
+        .teachers {
+            padding: 80px 0 120px;
+            background-color: #ffffff;
+        }
+
+        .text-heading {
+            max-width: 700px;
+            margin: 0 auto 70px;
+            text-align: center;
+        }
+
+        .text-heading h1 {
+            font-family: muli, sans-serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .text-heading p {
+            padding-left: 0;
+            margin: 0;
+            font-size: 18px;
+            font-family: muli, sans-serif;
+            color: #130a0a;
+            text-shadow: none;
+        }
+
+
+        .profiles {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .profile-card {
+            position: relative;
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid #f1f1f1;
+            border-radius: 3px;
+            padding: 80px 40px 50px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid #ffffff;
+        }
+
+        .profile-card h3 {
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-size: 20px;
+            font-family: muli, sans-serif;
+        }
+
+        .profile-card h4 {
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-family: muli, sans-serif;
+            color: #0c0a0a;
+        }
+
+        .profile-card p {
+            padding-left: 0;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #110808;
+            text-shadow: none;
+        }
+
+        .profiles :hover {
+            transform: scale(1.06);
+            transition: 0.3s;
+        }
+
+        @media (max-width:992px) {
+            .profile {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .profile-card {
+                max-width: 380px;
+                width: 100%;
+            }
+        }
+
+
+        .seventh-section {
+            position: relative;
+            padding: 100px 0 120px;
+            background-color: #f0eeee;
+            overflow: hidden;
+        }
+
+        .seventh-section h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Muli', sans-serif;
+            font-size: 35px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .seventh-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 0 40px;
+        }
+
+        .seventh-card {
+            background-color: #ffffff;
+            padding: 18px 25px;
+            border-radius: 6px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            width: 280px;
+
+            margin-top: -10px;
+        }
+
+        .seventh-card span {
+            font-size: 13px;
+        }
+
+        .seventh-card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .seventh-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-family: 'Muli', sans-serif;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .seventh-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #6c4af2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .seventh-image img {
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+
+            transform: translate(-200px, 120px);
+
+        }
+
+        .footer {
+            background-color: #ffffff;
+            padding: 80px 0 40px;
+            font-family: 'Muli', sans-serif;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+        }
+
+        .footer-title {
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 18px;
+        }
+
+        .footer-text {
+            font-size: 18px;
+            text-shadow: none;
+            line-height: 1.8;
+            color: #171111;
+            max-width: 520px;
+        }
+
+        .footer-links-column {
+            text-align: center;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li+li {
+            margin-top: 8px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            font-size: 15px;
+            color: #7f5df7;
+            transition: color 0.02s;
+        }
+
+        .footer-links a:hover {
+            color: #3f1fe0;
+        }
+
+
+        .footer-subscribe-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #0f0b0b;
+            max-width: 420px;
+            text-shadow: none;
+        }
+
+        .footer-subscribe-form {
+            margin-top: 4px;
+            display: flex;
+            max-width: 360px;
+            margin-bottom: 30px;
+        }
+
+        .footer-subscribe-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-right: none;
+            font-size: 14px;
+            font-family: 'Muli', sans-serif;
+            outline: none;
+        }
+
+        .footer-subscribe-form button {
+            padding: 0 28px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background-color: #7f5df7;
+            color: #ffffff;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #cabbbb;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: #0c0808;
+        }
+
+        .footer-bottom a {
+            color: #7f5df7;
+            text-decoration: none;
+        }
+
+
+        @media (max-width: 768px) {
+
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                height: auto;
+                padding: 10px 16px;
+            }
+
+            .logo {
+                font-size: 26px;
+                margin-bottom: 6px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul a {
+                font-size: 16px;
+            }
+
+            .contact-btn {
+                margin-top: 8px;
+                align-self: flex-start;
+                font-size: 14px;
+                padding: 8px 14px;
+            }
+
+
+            .bg-image {
+                height: auto;
+                padding: 90px 16px 50px;
+            }
+
+            .bg-image .container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .bg-image h1 {
+                font-size: 32px;
+                text-align: left;
+            }
+
+            .bg-image p {
+                font-size: 16px;
+                max-width: 100%;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 380px;
+                margin: 0 auto;
+                padding: 25px 20px;
+            }
+
+
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .course-card {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .course-card img {
+                height: 180px;
+            }
+
+            .page-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .page-container .image {
+                order: -1;
+                text-align: center;
+            }
+
+            .image img {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            .content h2 {
+                font-size: 26px;
+                text-align: left;
+            }
+
+            .content p {
+                font-size: 16px;
+                max-width: 100%;
+            }
+
+            .profiles {
+                flex-direction: column;
+                align-items: center;
+                gap: 50px;
+            }
+
+            .profile-card {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .seventh-section {
+                padding: 10px 0 0px;
+            }
+
+            .seventh-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 0 16px;
+                gap: 16px;
+            }
+
+            .seventh-card {
+                width: 100%;
+                max-width: 360px;
+                margin: 0 auto;
+            }
+
+            .seventh-image {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            .seventh-image img {
+                width: 320px;
+                max-width: 95%;
+                height: auto;
+                transform: none !important;
+                margin: 0 auto 0;
+                display: block;
+            }
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">OneSchool</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#Course">Course</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#Teachers">Teachers</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="contact-btn">Contact us</a>
+    </header>
+
+    <section id="home">
+        <div class="bg-image">
+            <div class="container">
+                <div class="left">
+                    <h1>Learn From The Expert</h1>
+                    <p>Join Live classes, recorded Lessons, and practical projects design by industry experts to help
+                        you master real-world skills faster and with confidence.</p>
+                    <button class="admission">ADMISSION NOW</button>
+                </div>
+
+                <div class="card">
+                    <h2>Sign Up</h2>
+                    <form>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <input type="password" placeholder="Confirm Password" required>
+                        <button type="submit">SIGN UP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="Course" class="second-page">
+        <h1>Our Courses</h1>
+
+        <div class="main-container">
+
+            <div class="course-card">
+                <img src="images/img_1.jpg" alt="course image">
+                <div class="price">$20</div>
+                <p> 4 Lessons / 12 week</p>
+                <h3>Study Law of Physics</h3>
+                <h5>Study The Fundamental Laws Of Physics through clear concepts and simple experiments.</h5>
+                <div class="bottom">
+                    <div class="left">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>2,193 Students</span>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8 Ratings</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="images/img_2.jpg.webp" alt="course image">
+                <div class="price">$59</div>
+                <p> 4 Lessons / 12 week </p>
+                <h3>Logo desgin Course</h3>
+                <h5>Learn creative logo design and build brand identities that stand out in any industry.</h5>
+                <div class="bottom">
+                    <div class="left">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>2,463 Student</span>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.5 Ratings</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="images/img_3.jpg.webp" alt="course image">
+                <div class="price">$99</div>
+                <p>4 Lessons / 12 week</p>
+                <h3>JS Programming Language</h3>
+                <h5>Build interactive websites and dynamic web applications with modern JavaScript.</h5>
+                <div class="bottom">
+                    <div class="left">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>2,793 Student</span>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-star"></i>
+                        <span>5.8 Ratings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="third-page">
+        <h1>Our Program</h1>
+        <p>At OneSchool,every program is designed to combine theory, practice, and mentorship so that Students can Learn
+            at their own peace while staying guided every step of the way.</p>
+        <div class="page-container">
+
+            <div class="image">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/undraw_youtube_tutorial.svg" alt="image">
+            </div>
+
+            <div class="content">
+                <h2>We Are Excellent In Education</h2>
+                <p>
+                    Our structured video lessons, quizzes,and live sessions help students understand complex topics in a
+                    simple and engaging way.
+                </p>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>22,345 Yearly Graduates</span>
+                </div>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span>150 Universities Worldwide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="third-page">
+        <div class="page-container">
+
+            <div class="content">
+                <h2>Strive For Excellent</h2>
+                <p>
+                    We encourage every learner to set clear goals, track progress, and keep improving through feedback,
+                    practice, and real-life projects.
+                </p>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>25,745 Yearly Graduates</span>
+                </div>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span>150 Universities Worldwide</span>
+                </div>
+            </div>
+
+            <div class="image">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/undraw_teaching.svg" alt="image">
+            </div>
+        </div>
+    </section>
+
+    <section class="third-page">
+
+        <div class="page-container">
+
+            <div class="image">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/undraw_teacher.svg" alt="image">
+            </div>
+
+            <div class="content">
+                <h2>We Support Every Student</h2>
+                <p>
+                    From study help to career guidance, our mentors and teachers stay connected with students so they
+                    never feel stuck or alone while learning.
+                </p>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>22,345 Yearly Graduates</span>
+                </div>
+                <div class="item">
+                    <span class="icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span>150 Universities Worldwide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="Teachers" class="teachers">
+        <div class="text-heading">
+            <h1>Our Teachers</h1>
+            <p>Learn from qualified, friendly, and experienced teachers who love to explain concepts clearly and help
+                students grow in every class.</p>
+        </div>
+        <div class="profiles">
+            <!-- card 1 -->
+            <div class="profile-card">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/person_1.jpg" alt="benjamin">
+                <h3>Benjamin Stone</h3>
+                <h4>Physics Teacher</h4>
+                <p>Benjamin simplifies tough physics laws with daily-life examples so students actually enjoy learning
+                    science.</p>
+            </div>
+
+            <div class="profile-card">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/person_2.jpg" alt="katleen stone">
+                <h3>Katleen Stone</h3>
+                <h4>Physics Teacher</h4>
+                <p>Katleen focuses on problem-solving and exam-oriented practice to help students score higher with
+                    confidence.</p>
+            </div>
+
+            <div class="profile-card">
+                <img src="https://preview.colorlib.com/theme/oneschool/images/person_3.jpg" alt="sadie white">
+                <h3>Sadie white</h3>
+                <h4>Physics Teacher</h4>
+                <p>Sadie uses visuals, experiments, and interactive sessions to make every physics class interesting and
+                    memorable.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="seventh-section">
+
+        <h1>Why Choose Us</h1>
+        <div class="seventh-container">
+
+            <div class="seventh-card">
+                <ul>
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <span>22,931 Yearly Graduates</span>
+                    </li>
+
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-university"></i>
+                        </span>
+                        <span>150 Universities Worldwide</span>
+                    </li>
+
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </span>
+                        <span>Top Professional As Mentors</span>
+                    </li>
+
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </span>
+                        <span>Practical Concept-Based Learning</span>
+                    </li>
+
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </span>
+                        <span>Best Online Teching Assistant Support</span>
+                    </li>
+
+                    <li class="seventh-item">
+                        <span class="seventh-icon">
+                            <i class="fa-solid fa-chalkboard-teacher"></i>
+                        </span>
+                        <span>Friendly & Experienced Teachers</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="seventh-image">
+                <img src="images/person_transparent.png" alt="student">
+            </div>
+        </div>
+    </section>
+    <footer id="contact" class="footer">
+        <div class="footer-inner">
+
+            <div class="footer-top">
+                <!-- about -->
+                <div class="footer-column">
+                    <div class="footer-title">ABOUT ONESCHOOL</div>
+                    <p class="footer-text">
+                        OneSchool is a modern learning platform designed to provide students with high-quality
+                        education, interactive courses, and guidance from expert teachers. Our mission is to make
+                        education accessible, engaging, and future-focused for every learner — helping them grow their
+                        skills and prepare confidently for real-world challenges.
+                    </p>
+                </div>
+
+                <div class="footer-column footer-links-column">
+                    <div class="footer-title">LINKS</div>
+                    <ul class="footer-links">
+                        <li><a href="#home">home</a></li>
+                        <li><a href="#Course">Courses</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#Teachers">Teachers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-column">
+                <div class="footer-title">SUBSCRIBE</div>
+                <p class="footer-subscribe-text">
+                    Get latest updates about new courses, live classes, and free resources directly in your inbox.
+                </p>
+                <form class="footer-subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Copyright ©2025 All rights reserved | This website is made by Syed Daman Shah Lakyari.
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
